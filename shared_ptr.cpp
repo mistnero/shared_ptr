@@ -44,8 +44,8 @@ int main()
 	std::cout << "b:" << b.use_count() << std::endl;
 	std::cout << "c:" << c.use_count() << std::endl;
 
-	assert(a != nullptr);
-	a->Attack();
+	//assert(a != nullptr);
+	//a->Attack();
 }
 
 // プログラムの実行: Ctrl + F5 または [デバッグ] > [デバッグなしで開始] メニュー
