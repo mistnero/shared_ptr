@@ -2,10 +2,39 @@
 //
 
 #include <iostream>
+#include <memory>
+
+class Weapon
+{
+public:
+	void Use() {}
+};
+
+class Player
+{
+	std::shared_ptr<Weapon>weapon;
+public:
+	Player(std::shared_ptr<Weapon>weapon1)
+		:weapon(std::move(weapon1))
+	{
+		std::cout << weapon.use_count() << std::endl;
+		std::cout << weapon1.use_count() << std::endl;
+	}
+	void Attack()
+	{
+		if (weapon)weapon->Use();
+	}
+};
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	auto wp = std::make_shared<Weapon>();
+
+	//コピー（参照カウント　＋１）
+	Player p(wp);
+	//ムーブ（所有権を移動）
+	Player q(std::move(wp));
+	return 0;
 }
 
 // プログラムの実行: Ctrl + F5 または [デバッグ] > [デバッグなしで開始] メニュー
