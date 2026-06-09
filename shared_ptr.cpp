@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <memory>
+#include <cassert>
 
 class Weapon
 {
@@ -22,19 +23,29 @@ public:
 	}
 	void Attack()
 	{
-		if (weapon)weapon->Use();
+		weapon->Use();
 	}
 };
 
 int main()
 {
-	auto wp = std::make_shared<Weapon>();
+	auto a = std::make_shared<Player>(std::make_shared<Weapon>());
 
-	//コピー（参照カウント　＋１）
-	Player p(wp);
-	//ムーブ（所有権を移動）
-	Player q(std::move(wp));
-	return 0;
+	std::cout << "a:" << a.use_count() << std::endl;
+
+	auto b = a;
+
+	std::cout << "a:" << a.use_count() << std::endl;
+	std::cout << "b:" << b.use_count() << std::endl;
+
+	auto c = std::move(a);
+
+	std::cout << "a:" << a.use_count() << std::endl;
+	std::cout << "b:" << b.use_count() << std::endl;
+	std::cout << "c:" << c.use_count() << std::endl;
+
+	assert(a != nullptr);
+	a->Attack();
 }
 
 // プログラムの実行: Ctrl + F5 または [デバッグ] > [デバッグなしで開始] メニュー
