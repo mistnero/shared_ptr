@@ -5,15 +5,18 @@
 #include <memory>
 #include <cassert>
 
+
+
 class Weapon
 {
 public:
-	void Use() {}
+	virtual void Use() = 0;
+	
 };
 
 class Player
 {
-	std::shared_ptr<Weapon>weapon;
+	std::shared_ptr<Player>weapon;
 public:
 	Player(std::shared_ptr<Weapon>weapon1)
 		:weapon(std::move(weapon1))
@@ -25,6 +28,13 @@ public:
 	{
 		weapon->Use();
 	}
+};
+
+class Sword :public Weapon
+{
+	std::shared_ptr<Sword>sword;
+public:
+	void Use() override{}
 };
 
 int main()
